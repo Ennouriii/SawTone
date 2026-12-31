@@ -34,7 +34,13 @@ final class AppModel {
     }
     var master: MasterSettings { didSet { if master != oldValue { push(); save() } } }
     var bypass: Bool { didSet { if bypass != oldValue { push(); save() } } }
-    var settings: AppSettings { didSet { if settings != oldValue { settingsChanged(from: oldValue); save() } } }
+    var settings: AppSettings { didSet {
+        if settings.theme != oldValue.theme {
+            PaletteBox.shared.variant = settings.theme
+            NotificationCenter.default.post(name: .sawToneThemeChanged, object: nil)   // AppKit-drawn live views repaint their cached layers
+        }
+        if settings != oldValue { settingsChanged(from: oldValue); save() }
+    } }
     var presets: [Preset] { didSet { if presets != oldValue { push(); save(); evaluateAutomation() } } }
     var activePresetID: UUID? { didSet { if activePresetID != oldValue { save() } } }
     var deviceProfiles: [String: DeviceProfile] { didSet { if deviceProfiles != oldValue { save() } } }
@@ -96,7 +102,11 @@ final class AppModel {
         meters = MeterModel(engine: engine); analyzer = SpectrumAnalyzer(kernel: engine.kernel)
         if case .fresh = outcome { activePresetID = presets.first?.id }
         if case .recovered(let why) = outcome { message = .init(title: "Settings were restored", body: why) }
+        PaletteBox.shared.variant = settings.theme
     }
+
+    /// Appearance family (Analog, Swiss, Precision). The didSet on settings follows it into the palette and onto disk.
+    func setTheme(_ variant: Ink.Variant) { settings.theme = variant }
 
     // MARK: Lifecycle
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.5
+
+- **Three themes.** Analog, Swiss and Precision, in dark and light. Switch with the palette button next to Studio in the title bar, or in Settings under Theme. The choice is saved and every window follows at once. Precision is the original SawTone look and remains the default, so nothing changes until you pick another theme.
+
 ## 1.1.4
 
 - **New Profile in the main window.** The headphone picker in the main window now has the New Profile button under its search field, as well as on the Studio Headphones page.

@@ -20,6 +20,8 @@ final class UnboundWindow: NSWindow {
             let main = delegate.showMainWindow(); main.setContentSize(CompactView.size)
             await wait(4); model.declineLatencyOffer(); await wait(3); save(main, folder, "main")
             model.settings.latencyAsked = []; await wait(1); save(main, folder, "main-latency-offer")
+            for v in Ink.Variant.allCases { model.setTheme(v); await wait(1.5); save(main, folder, "theme-\(v.rawValue)") }
+            model.setTheme(.precision); await wait(1)
             for p in SoundPage.allCases { model.soundPage = p; let w = delegate.showStudio(.sound); await wait(1.5); save(w, folder, "studio-sound-\(p.rawValue)") }
             for s in AppSection.allCases where s != .sound { let w = delegate.showStudio(s); await wait(1.5); save(w, folder, "studio-\(s.rawValue)") }
             // A preset chosen while the equalizer page is on screen must move the faders.
