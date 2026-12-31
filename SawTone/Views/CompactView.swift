@@ -44,6 +44,9 @@ struct CompactView: View {
                 Spacer()
                 Button(model.bypass ? "Original" : "Compare") { model.bypass.toggle() }.buttonStyle(QuietButton(prominent: model.bypass)).disabled(!model.isOn).help("Switch between the original and the processed sound")
                 Button("Studio") { openStudio(.sound) }.buttonStyle(QuietButton()).help("Effects, app volumes, headphones, devices and settings")
+                Menu {
+                    ForEach(Ink.Variant.allCases, id: \.self) { v in Button { model.setTheme(v) } label: { if model.settings.theme == v { Label(v.name, systemImage: "checkmark") } else { Text(v.name) } } }
+                } label: { Image(systemName: "paintpalette").font(.system(size: 13)) }.menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize().foregroundStyle(Theme.secondary).accessibilityLabel("Theme: \(model.settings.theme.name)").help("Theme: Analog, Swiss or Precision")
                 Toggle("SawTone", isOn: $model.isOn).toggleStyle(LitSwitch()).controlSize(.small).help(model.isOn ? "Turn SawTone off" : "Turn SawTone on")
             }.padding(.trailing, 12)
         }.frame(height: 38).background(Theme.sidebar)

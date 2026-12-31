@@ -30,6 +30,7 @@ struct SettingsView: View {
             SwitchRow(title: "Start in the background", detail: "Opens only the menu bar item at launch.", isOn: $model.settings.startMinimized)
             SwitchRow(title: "Menu bar only", detail: "Hides SawTone from the Dock.", isOn: $model.settings.menuBarOnly)
             SwitchRow(title: "Notifications", detail: "When a device profile or automation rule changes the sound, or processing stops.", isOn: $model.settings.notifications)
+            SettingRow(title: "Theme") { Picker("Theme", selection: Binding(get: { model.settings.theme }, set: { model.setTheme($0) })) { ForEach(Ink.Variant.allCases, id: \.self) { Text($0.name).tag($0) } }.pickerStyle(.segmented).labelsHidden().controlSize(.small).frame(width: 260) }
             SettingRow(title: "Appearance") { Picker("Appearance", selection: $model.settings.appearance) { Text("Dark").tag(AppSettings.Appearance.dark); Text("Light").tag(AppSettings.Appearance.light); Text("System").tag(AppSettings.Appearance.system) }.pickerStyle(.segmented).labelsHidden().frame(width: 200) }
             SettingRow(title: "Preset at launch") { PresetPicker(title: "Preset at launch", selection: model.settings.defaultPresetID, none: "Last used sound") { model.settings.defaultPresetID = $0 }.frame(width: 200, alignment: .trailing) }
         }

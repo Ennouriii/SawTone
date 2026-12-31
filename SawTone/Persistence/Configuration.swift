@@ -65,6 +65,7 @@ struct AppSettings: Codable, Hashable {
     var automationEnabled = true
     var notifications = false
     var appearance = Appearance.dark
+    var theme = Ink.Variant.precision            // Analog, Swiss or Precision; independent of Dark/Light
     var shortcuts: [String: Shortcut] = [:]
     var defaultPresetID: UUID?
     var latencyAsked: [String] = []             // device UIDs for which the offer to set up low latency was answered

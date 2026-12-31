@@ -42,7 +42,7 @@ final class ModelTests: XCTestCase {
         c.sound.eq.update(3, channel: .left) { $0 = EQBand(frequency: 333, gain: -7.5, q: 2.25, enabled: false) }; c.master.gain = -8; c.apps["com.spotify.client"] = .init(name: "Spotify", gain: -6, processing: .preset, presetID: c.presets[3].id)
         c.deviceProfiles["uid"] = .init(name: "DAC", transport: "usb", sound: c.sound, gain: -3, savedAt: Date(timeIntervalSince1970: 1000)); c.rules = [.init(trigger: .appRunning(bundleID: "us.zoom.xos", name: "Zoom"), presetID: c.presets[10].id), .init(trigger: .outputType(.bluetooth), presetID: c.presets[1].id)]
         c.headphones = [.init(name: "X", source: "Y", preamp: -3, filters: [.init(kind: .lowShelf, frequency: 105, gain: 4, q: 0.7)])]; c.headphoneByOutput = ["uid": .init(enabled: true, profileID: c.headphones[0].id), "other": .init()]; c.sound.apply(c.presets[11])
-        store.saveNow(c); let (back, outcome) = ConfigurationStore(folder: folder).load(); XCTAssertEqual(outcome, .loaded); XCTAssertEqual(back, c)
+        c.settings.theme = .swiss; store.saveNow(c); let (back, outcome) = ConfigurationStore(folder: folder).load(); XCTAssertEqual(outcome, .loaded); XCTAssertEqual(back, c)
     }
     func testMigrationFromVersionOneMakesABackup() throws {
         let store = ConfigurationStore(folder: folder)
@@ -119,6 +119,13 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(p.filters, [.init(kind: .peaking, frequency: 1000, gain: 0, q: 1)])
         XCTAssertEqual(m.sound.headphone, .init(enabled: true, profileID: p.id)); XCTAssertEqual(m.selectedHeadphone?.id, p.id)
         m.newHeadphoneProfile(); XCTAssertEqual(m.headphones[1].name, "New profile 2"); XCTAssertEqual(m.selectedHeadphone?.id, m.headphones[1].id)
+    }
+    @MainActor func testThemeSelection() {
+        let m = AppModel(store: ConfigurationStore(folder: folder))
+        XCTAssertEqual(PaletteBox.shared.variant, .precision)
+        m.setTheme(.swiss); XCTAssertEqual(m.settings.theme, .swiss); XCTAssertEqual(PaletteBox.shared.variant, .swiss)
+        m.setTheme(.analog); XCTAssertEqual(PaletteBox.shared.variant, .analog)
+        m.setTheme(.precision); XCTAssertEqual(PaletteBox.shared.variant, .precision)
     }
     func testLicensesAreInTheApp() async {
         let text = await AboutPanel.text; XCTAssertTrue(text.contains("PolyForm Noncommercial")); XCTAssertTrue(text.contains("Copyright (c) 2018-2022 Jaakko Pasanen")); XCTAssertTrue(text.contains("Permission is hereby granted"))
