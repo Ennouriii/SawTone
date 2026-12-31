@@ -7,7 +7,7 @@ Music, films, calls, games — tuned to your ears and your headphones,<br>
 with no audio driver to install and nothing to restart.</p>
 
 <p align="center">
-  <a href="../../releases/tag/v1.1.4"><img src="docs/images/download.png" width="236" alt="Download SawTone 1.1.4 for macOS"></a>
+  <a href="../../releases/tag/v1.1.5"><img src="docs/images/download.png" width="236" alt="Download SawTone 1.1.5 for macOS"></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/macOS-14.4%2B-24292f" alt="macOS 14.4 or later">
@@ -16,7 +16,7 @@ with no audio driver to install and nothing to restart.</p>
 </p>
 <p align="center">Free for personal and educational use · No account · No tracking · No network code</p>
 
-<p align="center"><b>Current stable release: SawTone 1.1.4.</b> Development builds are not releases — see <a href="#build-it-yourself">Build it yourself</a>.</p>
+<p align="center"><b>Current stable release: SawTone 1.1.5.</b> Development builds are not releases — see <a href="#build-it-yourself">Build it yourself</a>.</p>
 
 <p align="center"><img src="docs/images/main.png" width="520" alt="The SawTone window: volume and balance, separate switches for the equalizer and the headphone correction, the combined curve, and ten faders"></p>
 <p align="center"><i>The main window: two sound rows with their own switches, a bold total curve, a thin headphone line, and ten faders.</i></p>
@@ -93,12 +93,12 @@ And if anything ever goes wrong with SawTone itself, the wiring is fail-safe: th
 
 ## Install
 
-1. [Download the DMG](../../releases/tag/v1.1.4), open it and drag SawTone to **Applications**.
+1. [Download the DMG](../../releases/tag/v1.1.5), open it and drag SawTone to **Applications**.
 2. Open SawTone. macOS blocks it the first time, because the app is not notarized by Apple. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. ([Apple's instructions](https://support.apple.com/en-us/102445))
 3. Play something. macOS asks whether SawTone may record system audio. Click **Allow**.
 4. If a bar at the top of the window says that sound arrives late, click **Test**. It takes about half a minute.
 
-Updating from an older version: replace the app in **Applications** the same way — your presets, headphones and settings are kept. You can verify a download by comparing its SHA-256 with the value on the [release page](../../releases/tag/v1.1.4) and in [Compatibility and test results](docs/STATUS.md).
+Updating from an older version: replace the app in **Applications** the same way — your presets, headphones and settings are kept. You can verify a download by comparing its SHA-256 with the value on the [release page](../../releases/tag/v1.1.5) and in [Compatibility and test results](docs/STATUS.md).
 
 That's all — no driver, no restart, no account.
 
@@ -177,4 +177,4 @@ Free to use, to learn from and to change, but **not to sell**: [PolyForm Noncomm
 
 The headphone profiles come from [AutoEQ](https://github.com/jaakkopasanen/AutoEq) (MIT License, © 2018–2022 Jaakko Pasanen), based on measurements by crinacle, Innerfidelity, Super Review, ToneDeafMonk and [many others](SawTone/Resources/Licenses.txt). AutoEq's MIT license covers its code only and does not by itself license the underlying measurements; see [Licenses.txt](SawTone/Resources/Licenses.txt) for how the remaining sources are credited. SawTone is not affiliated with Apple, eqMac or any headphone maker.
 
-<p align="center"><i>SawTone 1.1.4 — made for personal, educational, non-commercial use.</i></p>
+<p align="center"><i>SawTone 1.1.5 — made for personal, educational, non-commercial use.</i></p>
