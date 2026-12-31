@@ -17,12 +17,19 @@ class LiveView: NSView {
     private(set) var isLive = false
     var spoken: (@MainActor () -> (label: String, value: String))?
     private var token: NSObjectProtocol?
+    private var themeToken: NSObjectProtocol?
     private var arrangedSize = CGSize(width: -1, height: -1)
 
     init(_ model: AppModel, _ needs: Needs) {
         self.model = model; self.needs = needs
         super.init(frame: .zero)
         wantsLayer = true; layerContentsRedrawPolicy = .never
+        // A theme switch changes no appearance or size, so the cached layers must be repainted explicitly.
+        themeToken = NotificationCenter.default.addObserver(forName: .sawToneThemeChanged, object: nil, queue: .main) { [weak self] _ in MainActor.assumeIsolated { self?.rearrange() } }
+    }
+    deinit {
+        if let themeToken { NotificationCenter.default.removeObserver(themeToken) }
+        if let token { NotificationCenter.default.removeObserver(token) }
     }
     @available(*, unavailable) required init?(coder: NSCoder) { fatalError("not used") }
 

@@ -34,7 +34,13 @@ final class AppModel {
     }
     var master: MasterSettings { didSet { if master != oldValue { push(); save() } } }
     var bypass: Bool { didSet { if bypass != oldValue { push(); save() } } }
-    var settings: AppSettings { didSet { if settings.theme != oldValue.theme { PaletteBox.shared.variant = settings.theme }; if settings != oldValue { settingsChanged(from: oldValue); save() } } }
+    var settings: AppSettings { didSet {
+        if settings.theme != oldValue.theme {
+            PaletteBox.shared.variant = settings.theme
+            NotificationCenter.default.post(name: .sawToneThemeChanged, object: nil)   // AppKit-drawn live views repaint their cached layers
+        }
+        if settings != oldValue { settingsChanged(from: oldValue); save() }
+    } }
     var presets: [Preset] { didSet { if presets != oldValue { push(); save(); evaluateAutomation() } } }
     var activePresetID: UUID? { didSet { if activePresetID != oldValue { save() } } }
     var deviceProfiles: [String: DeviceProfile] { didSet { if deviceProfiles != oldValue { save() } } }

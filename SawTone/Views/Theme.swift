@@ -8,6 +8,11 @@ import SwiftUI
     func color(_ keyPath: KeyPath<Ink.Palette, UInt32>) -> Color { _ = variant; return Color(nsColor: Ink.color(keyPath)) }
 }
 
+extension Notification.Name {
+    /// Posted when the appearance family (Analog/Swiss/Precision) changes, so AppKit-drawn live views can repaint their cached layers.
+    static let sawToneThemeChanged = Notification.Name("SawToneThemeChanged")
+}
+
 enum Theme {
     static var background: Color { PaletteBox.shared.color(\.background) }
     static var sidebar: Color { PaletteBox.shared.color(\.sidebar) }
